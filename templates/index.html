@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Library Book Availability Finder</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script defer src="{{ url_for('static', filename='js/app.js') }}"></script>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="eyebrow">THE DEMO SHELF</div>
+      <h1>Library Book<br>Availability Finder</h1>
+      <p>Explore a sample catalog by branch, genre, or format.</p>
+    </div>
+  </header>
+  <main class="wrap">
+    <aside class="notice" aria-label="About the demo">
+      <strong>Demo data</strong>
+      <span>Branch holdings and availability are simulated. Check the official catalog before visiting.</span>
+      <a href="{{ catalog }}">Open the official SDCL catalog ↗</a>
+    </aside>
+
+    <form action="{{ url_for('index') }}" method="get" class="filters">
+      <div class="search">
+        <label for="q">Search by title or author</label>
+        <input id="q" name="q" type="search" value="{{ search }}" maxlength="120"
+               placeholder="Try The Hobbit or Jane Austen">
+      </div>
+      <div class="filter-grid">
+        {% for field, all_label in [('branch', 'All branches'), ('genre', 'All genres'),
+                                    ('format', 'All formats'), ('availability', 'Any status')] %}
+        <div>
+          <label for="{{ field }}">{{ field | capitalize }}</label>
+          <select name="{{ field }}" id="{{ field }}">
+            <option value="">{{ all_label }}</option>
+            {% for value in options[field] %}
+            <option value="{{ value }}"{% if filters[field] == value %} selected{% endif %}>{{ value }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        {% endfor %}
+      </div>
+      <div class="actions">
+        <button type="submit">Find books</button>
+        <a href="{{ url_for('index', branch='') }}">Clear filters</a>
+        <button type="button" class="secondary" id="clear-search" hidden>Clear search text</button>
+      </div>
+    </form>
+
+    <section aria-labelledby="results-heading">
+      <div class="results-heading">
+        <h2 id="results-heading">Sample holdings</h2>
+        <span>{{ holdings | length }} {{ 'match' if holdings | length == 1 else 'matches' }}</span>
+      </div>
+      {% if holdings %}
+      <ul class="cards">
+        {% for book in holdings %}
+        <li class="card">
+          <div class="card-top">
+            <span class="genre">{{ book.genre }}</span>
+            <span class="status status-{{ book.availability | lower | replace(' ', '-') }}">
+              Demo · {{ book.availability }}
+            </span>
+          </div>
+          <h3>{{ book.title }}</h3>
+          <p class="author">{{ book.author }}</p>
+          <p class="holding">{{ book.branch }} · {{ book.format }}</p>
+          <a href="{{ catalog_search(book.title) }}" aria-label="Search the SDCL catalog for {{ book.title }}">
+            Search SDCL catalog ↗
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p class="empty">No sample holdings match. Try another search or <a href="{{ url_for('index', branch='') }}">clear the filters</a>.</p>
+      {% endif %}
+    </section>
+  </main>
+  <footer class="wrap">Independent demo project · Sample holdings for learning and testing</footer>
+</body>
+</html>

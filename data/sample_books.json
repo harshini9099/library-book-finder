@@ -1,0 +1,130 @@
+[
+  {
+    "title": "The Hobbit",
+    "author": "J.R.R. Tolkien",
+    "genre": "Fantasy",
+    "format": "Paperback",
+    "branch": "San Marcos",
+    "availability": "Available"
+  },
+  {
+    "title": "The Hobbit",
+    "author": "J.R.R. Tolkien",
+    "genre": "Fantasy",
+    "format": "Hardcover",
+    "branch": "Vista",
+    "availability": "Checked out"
+  },
+  {
+    "title": "Pride and Prejudice",
+    "author": "Jane Austen",
+    "genre": "Classics",
+    "format": "Paperback",
+    "branch": "San Marcos",
+    "availability": "Available"
+  },
+  {
+    "title": "Pride and Prejudice",
+    "author": "Jane Austen",
+    "genre": "Classics",
+    "format": "Large Print",
+    "branch": "Poway",
+    "availability": "On hold"
+  },
+  {
+    "title": "The House on Mango Street",
+    "author": "Sandra Cisneros",
+    "genre": "Fiction",
+    "format": "Paperback",
+    "branch": "San Marcos",
+    "availability": "Checked out"
+  },
+  {
+    "title": "The House on Mango Street",
+    "author": "Sandra Cisneros",
+    "genre": "Fiction",
+    "format": "Hardcover",
+    "branch": "Vista",
+    "availability": "Available"
+  },
+  {
+    "title": "Braiding Sweetgrass",
+    "author": "Robin Wall Kimmerer",
+    "genre": "Nonfiction",
+    "format": "Paperback",
+    "branch": "San Marcos",
+    "availability": "On hold"
+  },
+  {
+    "title": "Braiding Sweetgrass",
+    "author": "Robin Wall Kimmerer",
+    "genre": "Nonfiction",
+    "format": "Paperback",
+    "branch": "Poway",
+    "availability": "Available"
+  },
+  {
+    "title": "The Westing Game",
+    "author": "Ellen Raskin",
+    "genre": "Mystery",
+    "format": "Paperback",
+    "branch": "San Marcos",
+    "availability": "Available"
+  },
+  {
+    "title": "The Westing Game",
+    "author": "Ellen Raskin",
+    "genre": "Mystery",
+    "format": "Hardcover",
+    "branch": "Vista",
+    "availability": "On hold"
+  },
+  {
+    "title": "A Wrinkle in Time",
+    "author": "Madeleine L'Engle",
+    "genre": "Science Fiction",
+    "format": "Hardcover",
+    "branch": "San Marcos",
+    "availability": "Available"
+  },
+  {
+    "title": "A Wrinkle in Time",
+    "author": "Madeleine L'Engle",
+    "genre": "Science Fiction",
+    "format": "Paperback",
+    "branch": "Poway",
+    "availability": "Checked out"
+  },
+  {
+    "title": "Charlotte's Web",
+    "author": "E. B. White",
+    "genre": "Children's",
+    "format": "Hardcover",
+    "branch": "San Marcos",
+    "availability": "Available"
+  },
+  {
+    "title": "Charlotte's Web",
+    "author": "E. B. White",
+    "genre": "Children's",
+    "format": "Paperback",
+    "branch": "Vista",
+    "availability": "Available"
+  },
+  {
+    "title": "The Secret Garden",
+    "author": "Frances Hodgson Burnett",
+    "genre": "Classics",
+    "format": "Large Print",
+    "branch": "San Marcos",
+    "availability": "Checked out"
+  },
+  {
+    "title": "The Secret Garden",
+    "author": "Frances Hodgson Burnett",
+    "genre": "Classics",
+    "format": "Paperback",
+    "branch": "Poway",
+    "availability": "Available"
+  }
+]

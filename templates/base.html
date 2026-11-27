@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Library Book Availability Finder</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script defer src="{{ url_for('static', filename='js/app.js') }}"></script>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="eyebrow">THE DEMO SHELF</div>
+      <h1>Library Book<br>Availability Finder</h1>
+      <p>Discover your next read, or explore sample library holdings.</p>
+    </div>
+  </header>
+  <main class="wrap">
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="{{ url_for('discover') }}">Discover books</a>
+      <a href="{{ url_for('index') }}">Search demo holdings</a>
+    </nav>
+    <aside class="notice" aria-label="About the demo">
+      <strong>Demo data</strong>
+      <span>Branch holdings and availability are simulated. Check the official catalog before visiting.</span>
+      <a href="{{ catalog }}">Open the official SDCL catalog ↗</a>
+    </aside>
+
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="wrap">Independent demo project · Sample holdings for learning and testing</footer>
+</body>
+</html>

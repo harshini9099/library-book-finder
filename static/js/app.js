@@ -6,6 +6,7 @@ function updateClearButton() {
   clearSearch.hidden = search.value.length === 0;
 }
 
+if (search && clearSearch) {
 search.addEventListener("input", updateClearButton);
 clearSearch.addEventListener("click", () => {
   search.value = "";
@@ -13,3 +14,5 @@ clearSearch.addEventListener("click", () => {
   updateClearButton();
 });
 updateClearButton();
+
+}

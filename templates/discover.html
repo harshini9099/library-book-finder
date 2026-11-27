@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block content %}
+<section aria-labelledby="discovery-heading">
+  <h2 id="discovery-heading">Find your next read</h2>
+  <p>No favorite author yet? Explore real books by interest or topic.</p>
+  <p>Search Google Books for titles, authors, and available descriptions. Book information is separate from library inventory: check the official SDCL catalog for actual copies and availability.</p>
+  <form method="get" action="{{ url_for('discover') }}" class="filters">
+    <input type="hidden" name="source" value="google">
+    <div class="filter-grid">
+      <div>
+        <label for="live-interest">Interest</label>
+        <select id="live-interest" name="live_interest">
+          <option value="">Any interest</option>
+          {% for interest in live_interests %}
+          <option value="{{ interest }}"{% if interest == live_interest %} selected{% endif %}>{{ interest }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div>
+        <label for="keywords">Topic, title, or author (optional)</label>
+        <input id="keywords" name="keywords" value="{{ keywords }}" maxlength="120" placeholder="Try space, friendship, or gardening">
+      </div>
+    </div>
+    <div class="actions"><button type="submit">Search Google Books</button><a href="{{ url_for('discover') }}">Reset</a></div>
+  </form>
+  {% if live_requested %}
+  <section aria-labelledby="live-results">
+    <div class="results-heading"><h2 id="live-results">Google Books results</h2><span>{{ live_books | length }} shown · up to 12 per search</span></div>
+    {% if live_error %}
+    <p class="notice" role="status">{{ live_error }}</p>
+    {% elif live_books %}
+    <p>Descriptions supplied by Google Books may be missing or shortened. Results can include different editions; they are not personalized reading-level or mood recommendations.</p>
+    <ul class="cards">
+      {% for book in live_books %}
+      <li class="card">
+        <span class="genre">Google Books</span>
+        <h3>{{ book.title }}</h3>
+        <p class="author">{{ book.author }}</p>
+        <p>{{ book.summary }}</p>
+        <a href="{{ catalog_search(book.title) }}">Check availability in official SDCL catalog ↗</a>
+        <p class="book-source"><a href="{{ book.source }}">View on Google Books ↗</a></p>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p class="empty">No Google Books results. Try a broader topic or another interest.</p>
+    {% endif %}
+  </section>
+  {% endif %}
+  <h2>Curated starter shelf</h2>
+  <p>A small curated starter collection of four real classics, with original spoiler-free summaries. Interests, moods, and length groups are editorial guides; length varies by edition. These suggestions do not confirm SDCL ownership or availability.</p>
+  <form method="get" action="{{ url_for('discover') }}" class="filters">
+    <div class="filter-grid">
+      {% for field, label in fields.items() %}
+      <div>
+        <label for="{{ field }}">{{ label }}</label>
+        <select id="{{ field }}" name="{{ field }}">
+          <option value="">Any {{ label | lower }}</option>
+          {% if selected[field] and selected[field] not in choices[field] %}
+          <option value="{{ selected[field] }}" selected>Unknown selection</option>
+          {% endif %}
+          {% for value in choices[field] %}
+          <option value="{{ value }}"{% if selected[field] == value %} selected{% endif %}>{{ value }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="actions">
+      <button type="submit">Find my next read</button>
+      <a href="{{ url_for('discover') }}">Reset preferences</a>
+    </div>
+  </form>
+  <div class="results-heading">
+    <h2>Book suggestions</h2>
+    <span>{{ books | length }} {{ 'suggestion' if books | length == 1 else 'suggestions' }}</span>
+  </div>
+  {% if books %}
+  <ul class="cards">
+    {% for book in books %}
+    <li class="card">
+      <div class="card-top"><span class="genre">{{ book.interest }} · {{ book.mood }}</span></div>
+      <h3>{{ book.title }}</h3>
+      <p class="author">{{ book.author }}</p>
+      <p>{{ book.summary }}</p>
+      <p class="holding">{{ book.length }} · {{ book.style }}</p>
+      <a href="{{ catalog_search(book.title) }}" aria-label="Check the official SDCL catalog for {{ book.title }}">Check availability in official SDCL catalog ↗</a>
+      <p class="book-source"><a href="{{ book.source }}">Book reference: Project Gutenberg ↗</a></p>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="empty">No books in this small starter collection match all your preferences. Try fewer filters or <a href="{{ url_for('discover') }}">reset preferences</a>.</p>
+  {% endif %}
+</section>
+{% endblock %}

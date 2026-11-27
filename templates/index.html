@@ -1,27 +1,5 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Library Book Availability Finder</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-  <script defer src="{{ url_for('static', filename='js/app.js') }}"></script>
-</head>
-<body>
-  <header class="hero">
-    <div class="wrap">
-      <div class="eyebrow">THE DEMO SHELF</div>
-      <h1>Library Book<br>Availability Finder</h1>
-      <p>Explore a sample catalog by branch, genre, or format.</p>
-    </div>
-  </header>
-  <main class="wrap">
-    <aside class="notice" aria-label="About the demo">
-      <strong>Demo data</strong>
-      <span>Branch holdings and availability are simulated. Check the official catalog before visiting.</span>
-      <a href="{{ catalog }}">Open the official SDCL catalog ↗</a>
-    </aside>
-
+{% extends "base.html" %}
+{% block content %}
     <form action="{{ url_for('index') }}" method="get" class="filters">
       <div class="search">
         <label for="q">Search by title or author</label>
@@ -77,7 +55,4 @@
       <p class="empty">No sample holdings match. Try another search or <a href="{{ url_for('index', branch='') }}">clear the filters</a>.</p>
       {% endif %}
     </section>
-  </main>
-  <footer class="wrap">Independent demo project · Sample holdings for learning and testing</footer>
-</body>
-</html>
+{% endblock %}

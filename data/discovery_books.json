@@ -1,0 +1,42 @@
+[
+  {
+    "title": "Pride and Prejudice",
+    "author": "Jane Austen",
+    "interest": "Relationships",
+    "mood": "Witty",
+    "length": "Longer read",
+    "style": "Classic prose",
+    "summary": "Elizabeth Bennet navigates family expectations, first impressions, and her changing opinion of the wealthy Mr. Darcy. A social comedy about love, pride, and misunderstanding.",
+    "source": "https://www.gutenberg.org/ebooks/1342"
+  },
+  {
+    "title": "The Secret Garden",
+    "author": "Frances Hodgson Burnett",
+    "interest": "Nature",
+    "mood": "Hopeful",
+    "length": "Longer read",
+    "style": "Classic prose",
+    "summary": "After moving to her uncle’s isolated Yorkshire home, Mary Lennox discovers a neglected garden. As she tends it and makes friends, her new surroundings begin to change her life.",
+    "source": "https://www.gutenberg.org/ebooks/113"
+  },
+  {
+    "title": "Alice’s Adventures in Wonderland",
+    "author": "Lewis Carroll",
+    "interest": "Fantasy",
+    "mood": "Playful",
+    "length": "Shorter read",
+    "style": "Classic prose",
+    "summary": "Alice follows a white rabbit into a strange world of curious creatures and puzzling conversations. This episodic fantasy plays with language, logic, and the unexpected.",
+    "source": "https://www.gutenberg.org/ebooks/11"
+  },
+  {
+    "title": "The Adventures of Sherlock Holmes",
+    "author": "Arthur Conan Doyle",
+    "interest": "Mystery",
+    "mood": "Suspenseful",
+    "length": "Short stories",
+    "style": "Classic prose",
+    "summary": "Sherlock Holmes and Dr. Watson investigate a collection of unusual cases. Each story follows clues, misleading appearances, and Holmes’s close observation toward a solution.",
+    "source": "https://www.gutenberg.org/ebooks/1661"
+  }
+]

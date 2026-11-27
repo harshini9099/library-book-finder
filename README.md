@@ -81,3 +81,32 @@ In another IntelliJ terminal, or after stopping Flask, run the matching command.
 Render's free service can sleep after 15 minutes of inactivity, so the first visit after idle time may take about a minute. Render provides 750 free instance hours per workspace per month and separately limits bandwidth and build minutes. Check the current plan and usage limits before publishing, and stay within the included allowances to keep the demo at $0. The free filesystem is temporary. Each fresh instance rebuilds its SQLite file from Git, which works because visitors only read the demo data. To publish changed demo records, edit the JSON and redeploy. [Render free plan limits](https://render.com/docs/free) · [Render web services](https://render.com/docs/web-services)
 
 A later live-availability version would need an authorized SDCL data source that supplies branch-level holdings and a way to store and refresh those records. Confirm access with SDCL first, then choose storage with retention that fits the refresh schedule. The free hosting plan here covers the reproducible demo. [Official SDCL website](https://www.sdcl.org/)
+
+## Discover books
+
+Open `/discover` or click **Discover books** to browse a curated starter collection of four real classics. Choose interest, mood, reading length, and writing style, then click **Find my next read**. Filters combine; reset preferences if a combination has no matches.
+
+`data/discovery_books.json` stores real titles and authors, original spoiler-free editorial summaries, Project Gutenberg reference links, and editorial filter tags. These are locally curated book descriptions, not a live book-information API. Length groups are approximate and edition-dependent. Add more records with the same fields to expand the collection, then restart Flask. No database deletion is needed for discovery updates.
+
+Discovery suggestions do not establish SDCL ownership or availability. Each suggestion links to the official SDCL title search so the visitor can check actual copies there. The separate holdings search continues to use explicitly simulated branch assignments and checkout statuses.
+
+## Live book information with Google Books
+
+On `/discover`, choose among 13 interests or enter a topic, title, or author, then click **Search Google Books**. Flask requests up to 12 English-language book records from the Google Books API, including titles, authors, and descriptions when provided. Descriptions are shown as escaped plain text, limited to 1,200 characters, with attribution and a Google Books link. Results may include multiple editions. Google Books supplies book metadata, **not SDCL branch availability**; use each result's official SDCL link for that.
+
+Requests time out after six seconds. Successful searches are cached in memory for ten minutes (up to 64 searches). An outage or quota error displays a message; the curated shelf remains available and is never presented as an API result. The API search supports interests and keywords; mood, length, and style filters below apply only to the curated shelf.
+
+The app attempts public searches without a key by default. Google may reject these or enforce shared quota limits. For project-specific access, enable the Books API in your Google Cloud project and supply a key in the server environment before starting Flask:
+
+```sh
+export GOOGLE_BOOKS_API_KEY='your-key-here'
+.venv/bin/python app.py
+```
+
+In IntelliJ, add `GOOGLE_BOOKS_API_KEY` to the Run configuration's environment variables instead. Never commit the key; `.env` files are ignored, and the app automatically loads the project-root `.env` file without overriding existing environment variables. No patron login is needed. Consult Google's current access and quota requirements:
+https://developers.google.com/books/docs/v1/using
+https://developers.google.com/books/docs/v1/reference/volumes/list
+
+## Save your API key locally
+
+Install requirements, copy `.env.example` to `.env`, and set `GOOGLE_BOOKS_API_KEY=your-key-here` in `.env`. The app loads that file on startup, including when launched from IntelliJ. Existing terminal or Run-configuration environment variables take precedence. Restart Flask after changes. `.env` is ignored by Git; never put a real key in `.env.example`.

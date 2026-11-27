@@ -48,3 +48,6 @@ button { border: 0; padding: 0.4rem 1rem; background: var(--green); color: white
 .card a { font-size: 0.88rem; }
 footer.wrap { margin-block: 1.8rem; color: #495950; font-size: 0.85rem; }
 button.secondary { color: var(--green); background: #edf3ef; }
+
+.site-nav { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.25rem; font-weight: 650; }
+.book-source { margin-bottom: 0; font-size: 0.8rem; }
